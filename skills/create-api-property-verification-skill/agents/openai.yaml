@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create API Property Verification Skill"
+  short_description: "Generate safe stateful API verification"
+  default_prompt: "Use $create-api-property-verification-skill to generate a project-local stateful verification skill for this API service."

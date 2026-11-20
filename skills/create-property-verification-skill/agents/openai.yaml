@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Property Verification Skill"
+  short_description: "Generate safe Bombadil browser verification"
+  default_prompt: "Use $create-property-verification-skill to generate a project-local Bombadil verification skill for this browser app."
