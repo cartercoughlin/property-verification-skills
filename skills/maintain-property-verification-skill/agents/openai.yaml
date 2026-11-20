@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintain Property Verification Skill"
+  short_description: "Detect and repair verification drift"
+  default_prompt: "Use $maintain-property-verification-skill on this repository."

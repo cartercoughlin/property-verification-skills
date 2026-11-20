@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ship Gate"
+  short_description: "Gate merges on independent verdicts"
+  default_prompt: "Use $ship-gate on this repository."
