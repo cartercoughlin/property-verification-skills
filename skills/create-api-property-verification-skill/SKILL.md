@@ -27,6 +27,8 @@ Infer from code, settings, URL configuration, permission classes, existing tests
 
 1. **Run and readiness:** the test settings module, database engine, migration step, and how to confirm the app boots against a throwaway database.
 2. **Isolation:** a disposable database (never a shared or developer database), synthetic fixture factories, and mocks or fakes for every outbound client, webhook, queue, email, and third-party API. Record how the runner proves the database is its own.
+   - **Image and environment:** run properties in a CI or test image, never a developer's local app image or container. Local images often bake in a `DATABASE_URL` for the dev database and live credentials, such as third-party app secrets. Before the first run, list the image's environment names (not values) and record which ones point at shared state or hold credentials.
+   - The runner sets every database variable explicitly to the throwaway database and refuses to start when any resolved host is not the one it created. Credential variables are overridden with dummy values or unset, so a missed mock fails instead of calling a real service.
 3. **Drive:** inventory endpoints from the URL configuration and serializers, with the roles and tenants that may call each. Derive an action only after identifying the state in which it is valid for that actor.
 4. **Observe:** response status and body, plus durable state read through the ORM or a read-only endpoint. Prefer product-visible outcomes over internal call counts.
 5. **Clean up:** how to roll back or drop only the data the run created.

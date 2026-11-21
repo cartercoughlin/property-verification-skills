@@ -1,5 +1,6 @@
 // Process helpers shared by the quality scripts. Argv only, never a shell.
 import { execFileSync, spawnSync } from "node:child_process";
+import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const MAX_BUFFER = 256 * 1024 * 1024;
@@ -51,9 +52,21 @@ export function requireArgs(args, names) {
 
 export class UsageError extends Error {}
 
+// True when the module at metaUrl is the script node was started with.
+// Node resolves symlinks for import.meta.url but not for argv[1], so both
+// sides go through realpath; otherwise a symlinked install silently no-ops.
+export function isMain(metaUrl) {
+  if (!process.argv[1]) return false;
+  try {
+    return metaUrl === pathToFileURL(realpathSync(process.argv[1])).href;
+  } catch {
+    return false;
+  }
+}
+
 // Runs main(argv) when the file is executed directly. Usage errors exit 2.
 export function cli(metaUrl, main) {
-  if (!process.argv[1] || metaUrl !== pathToFileURL(process.argv[1]).href) return;
+  if (!isMain(metaUrl)) return;
   try {
     process.exitCode = main(process.argv.slice(2), { log: (line) => console.log(line) });
   } catch (error) {
