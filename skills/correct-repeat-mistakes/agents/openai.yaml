@@ -1,0 +1,4 @@
+interface:
+  display_name: "Correct Repeat Mistakes"
+  short_description: "Turn repeat mistakes into checks"
+  default_prompt: "Use $correct-repeat-mistakes on this repository."

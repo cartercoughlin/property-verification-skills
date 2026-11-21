@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blast Radius Proof"
+  short_description: "Prove the fact a change is safe on"
+  default_prompt: "Use $blast-radius-proof on this repository."

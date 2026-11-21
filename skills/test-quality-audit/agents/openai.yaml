@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Quality Audit"
+  short_description: "Check tests catch breaks, not refactors"
+  default_prompt: "Use $test-quality-audit on this repository."
