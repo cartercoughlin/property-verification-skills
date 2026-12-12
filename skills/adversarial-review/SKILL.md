@@ -5,6 +5,8 @@ description: Review a change by having independent adversaries try to break it, 
 
 # Adversarial review
 
+`<skill-dir>` means the directory that holds this `SKILL.md`. Its scripts ship inside it, in `shared/scripts/`, so they work from any install location.
+
 A review comment that sounds right is not evidence. Here a finding survives only when its command, rerun by someone other than the reviewer that wrote it, shows the failure. Report findings; do not apply fixes.
 
 ## Frame
@@ -23,7 +25,7 @@ An adversary that stops before reporting, whether from an error, a timeout, or a
 
 ## Verify
 
-Merge the adversaries' claims into one file and run `node ../shared/scripts/rerun-claims.mjs --claims <file> --runs 2 --out <result>`. Keep claims it marks `KEPT`. A `FLAKY` claim is reported separately, never dropped silently and never promoted to a finding. A `DROPPED` claim is listed with its reason. Then judge each kept claim: it counts only if the output it reproduces actually breaks the intent. Merge kept claims that share a root cause.
+Merge the adversaries' claims into one file and run `node <skill-dir>/shared/scripts/rerun-claims.mjs --claims <file> --runs 2 --out <result>`. Keep claims it marks `KEPT`. A `FLAKY` claim is reported separately, never dropped silently and never promoted to a finding. A `DROPPED` claim is listed with its reason. Then judge each kept claim: it counts only if the output it reproduces actually breaks the intent. Merge kept claims that share a root cause.
 
 ## Output
 

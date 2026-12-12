@@ -1,0 +1,11 @@
+{
+  "name": "property-verification",
+  "owner": { "name": "Carter Coughlin", "url": "https://github.com/cartercoughlin" },
+  "plugins": [
+    {
+      "name": "property-verification-skills",
+      "source": "./",
+      "description": "Generate project-local property verification for any surface, and run quality checks that end in something you can rerun."
+    }
+  ]
+}

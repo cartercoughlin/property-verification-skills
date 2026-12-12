@@ -5,6 +5,8 @@ description: Find what a change could break outside its diff, then prove the one
 
 # Blast radius proof
 
+`<skill-dir>` means the directory that holds this `SKILL.md`. Its scripts ship inside it, in `shared/scripts/`, so they work from any install location.
+
 Listing callers is the easy part. The job is the breakage a search will not show, and a confident write-up is worthless on its own. Find the fact the change's safety rests on and prove it by running code.
 
 ## Confidence ladder
@@ -23,7 +25,7 @@ For every fact the safety depends on, get it as far down this list as is cheap, 
 2. **Find the one fact.** Most risky-looking changes are safe because of a single fact, such as "this queryset is always scoped before it reaches the view" or "this only runs after the row is committed". Spend the effort here, not on a long list of maybes.
 3. **Look where search stops.** Read dependency source at the pinned version. Work out when code runs (transactions, signals, task queues, retries, teardown). Follow data rather than symbols: serialized responses, database columns, message payloads, feature flags, a consumer in another service.
 4. **Weigh each risk.** Give each a likelihood and a cost. Cite real locations; a search that finds nothing is still an answer. Never invent a caller or an API.
-5. **Prove the one fact.** Write a claim for it in the `rerun-claims.mjs` format, with an expectation describing the safe output, and run `node ../shared/scripts/rerun-claims.mjs --claims <file>`. The fact is proven at rung 4 only if it is `KEPT`. Then show the check can fail: run it against a scratch break of the fact (for example via `test-audit.mjs` with a `break` mutation) and confirm it fails. A check that cannot fail does not prove the fact.
+5. **Prove the one fact.** Write a claim for it in the `rerun-claims.mjs` format, with an expectation describing the safe output, and run `node <skill-dir>/shared/scripts/rerun-claims.mjs --claims <file>`. The fact is proven at rung 4 only if it is `KEPT`. Then show the check can fail: run it against a scratch break of the fact (for example via `test-audit.mjs` with a `break` mutation) and confirm it fails. A check that cannot fail does not prove the fact.
 6. **For a wide change,** run the analysis through `adversarial-review` so several independent attempts look for breakage.
 
 ## Hand back

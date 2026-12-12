@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Library Property Verification Skill"
+  short_description: "Generate mutation-proven property tests for code"
+  default_prompt: "Use $create-library-property-verification-skill to add mutation-proven property tests for the core logic in this repository."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Workflow Property Verification Skill"
+  short_description: "Generate stateful checks for jobs and pipelines"
+  default_prompt: "Use $create-workflow-property-verification-skill to generate stateful verification for the background jobs in this repository."

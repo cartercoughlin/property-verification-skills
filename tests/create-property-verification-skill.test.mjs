@@ -17,7 +17,7 @@ const requiredFiles = [
   "references/bombadil-browser.md",
   "references/generated-skill-contract.md",
   "references/property-design.md",
-  "references/formal-escalation.md",
+  "shared/formal-escalation.md",
 ];
 
 test("skill package exposes the focused browser verification resources", async () => {
@@ -187,7 +187,7 @@ test("Bombadil guidance pins execution and distinguishes exploration from proof"
 });
 
 test("formal escalation is limited to concrete exhaustive ordering questions", async () => {
-  const guidance = await readSkillFile("references/formal-escalation.md");
+  const guidance = await readSkillFile("shared/formal-escalation.md");
 
   assert.match(guidance, /ordering|interleaving|race|concurren|retry/i);
   assert.match(guidance, /invariant|property/i);

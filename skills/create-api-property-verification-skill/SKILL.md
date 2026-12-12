@@ -7,7 +7,7 @@ description: Create a project-local API verification skill that uses stateful pr
 
 Turn a backend HTTP API into something another agent can safely drive, falsify, and run against a change. Generate `.agents/skills/verify-<app>/` for the target repository. The result complements unit and integration tests and CI; it does not claim formal proof.
 
-Read [../shared/verification-core.md](../shared/verification-core.md) first. It defines the safety gate, property record, falsification procedure, constraint ledger, evidence rules, and honest handoff that this skill inherits.
+Read [shared/verification-core.md](shared/verification-core.md) first. It defines the safety gate, property record, falsification procedure, constraint ledger, evidence rules, and honest handoff that this skill inherits.
 
 ## Scope
 
@@ -19,7 +19,7 @@ Read the relevant guidance before generating files:
 - [references/api-property-catalog.md](references/api-property-catalog.md) to choose properties.
 - [references/generated-api-skill-contract.md](references/generated-api-skill-contract.md) for the required output.
 - [references/diff-driven-mode.md](references/diff-driven-mode.md) when the user wants to check a merge request or branch.
-- [../create-property-verification-skill/references/formal-escalation.md](../create-property-verification-skill/references/formal-escalation.md) only for a concrete ordering or concurrency question.
+- [shared/formal-escalation.md](shared/formal-escalation.md) only for a concrete ordering or concurrency question.
 
 ## Interview the repository
 

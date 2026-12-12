@@ -1,6 +1,6 @@
 # Verification core
 
-Surface-independent rules shared by every `create-*-property-verification-skill`. A surface adapter (browser, mobile, API) supplies how to drive and observe the system; this file supplies the discipline around it.
+Surface-independent rules shared by every `create-*-property-verification-skill`. A surface adapter (browser, terminal, API, mobile, library, background workflow) supplies how to drive and observe the system; this file supplies the discipline around it.
 
 ## Safety gate
 
