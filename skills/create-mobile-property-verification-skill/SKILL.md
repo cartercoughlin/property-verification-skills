@@ -7,6 +7,8 @@ description: Generate a project-local verification skill for iOS or Android apps
 
 Inspect the target repository and generate `.agents/skills/verify-<app>/` for its iOS and/or Android app. Use the existing mobile test infrastructure when it fits. Maestro is a suitable cross-platform deterministic driver; Appium can drive a separately implemented stateful exploration runner. Neither tool automatically supplies property-based exploration. Confirm installed versions and commands from their documentation and the target environment.
 
+Read [shared/verification-core.md](shared/verification-core.md) for the rules every surface shares: safety gate, property record, falsification, constraint ledger, evidence, and honest handoff.
+
 ## Discover the app
 
 Find build and install commands, app identifiers, supported platforms, existing test flows, accessibility identifiers, backend configuration, seed data, and simulator or emulator requirements. Identify device and OS versions and how to establish a usable signed-in state. Ask the user when the expected behavior cannot be established from product requirements or tests.

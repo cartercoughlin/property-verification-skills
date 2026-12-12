@@ -5,6 +5,8 @@ description: Audit whether tests actually protect behavior, using two edits per 
 
 # Test quality audit
 
+`<skill-dir>` means the directory that holds this `SKILL.md`. Its scripts ship inside it, in `shared/scripts/`, so they work from any install location.
+
 A test is a claim about what users of the code can observe: return values, errors, state they can read back, and effects on external systems. A test that passes when the behavior breaks proves nothing. A test that fails when only the internals change is pinned to the implementation and will be deleted or ignored.
 
 ## Choose the scope
@@ -22,7 +24,7 @@ Each mutation's `find` text must occur exactly once in its file. Derive what a b
 
 ## Run
 
-`node ../shared/scripts/test-audit.mjs --repo <repo> --test '<json argv>' --mutations <file.json> [--with-working-tree]`. It works in a scratch worktree and never edits the user's tree. `--with-working-tree` brings uncommitted changes, such as new tests, into that worktree. The unmutated baseline must pass first; `baseline-failing` means no result means anything.
+`node <skill-dir>/shared/scripts/test-audit.mjs --repo <repo> --test '<json argv>' --mutations <file.json> [--with-working-tree]`. It works in a scratch worktree and never edits the user's tree. `--with-working-tree` brings uncommitted changes, such as new tests, into that worktree. The unmutated baseline must pass first; `baseline-failing` means no result means anything.
 
 Outcomes: `caught` and `survives` are good. `missed` means the test misses a behavior break; the usual causes are a loose assertion, an expected value computed by the code under test, or an assertion on data the test built itself. `pinned` means the test asserts internals such as call order or private helpers. `invalid` means the mutation itself was ambiguous; fix the mutation by anchoring it on a longer, unique span copied from the source, not from a reformatted printout.
 

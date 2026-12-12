@@ -26,8 +26,8 @@ for (const [skill, patterns] of Object.entries(skills)) {
     assert.doesNotMatch(frontmatter.description, /formally verifies|proof of correctness/i);
     for (const pattern of patterns) assert.match(markdown, pattern);
 
-    for (const [, script] of markdown.matchAll(/\.\.\/shared\/scripts\/([\w-]+\.mjs)/g)) {
-      await assert.doesNotReject(access(path.join(skillsDir, "shared", "scripts", script)), `missing script ${script}`);
+    for (const [, script] of markdown.matchAll(/<skill-dir>\/shared\/scripts\/([\w-]+\.mjs)/g)) {
+      await assert.doesNotReject(access(path.join(skillsDir, skill, "shared", "scripts", script)), `missing script ${script}`);
     }
     assert.match(markdown, /pstack[\s\S]{0,80}\(MIT\)/, "credits the adapted source and its license");
     assert.doesNotMatch(stripMarkdownCodeFences(markdown), /\b(?:TODO|TBD|FIXME)\b/);
@@ -40,7 +40,7 @@ for (const [skill, patterns] of Object.entries(skills)) {
 
 test("scripts that edit code do so only in scratch worktrees", async () => {
   for (const script of ["test-audit.mjs", "prove-check.mjs"]) {
-    const source = await readFile(path.join(skillsDir, "shared", "scripts", script), "utf8");
+    const source = await readFile(path.join(repositoryRoot, "shared", "scripts", script), "utf8");
     assert.match(source, /withWorktree\(/, `${script} must run in a scratch worktree`);
   }
 });

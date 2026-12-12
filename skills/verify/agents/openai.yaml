@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify"
+  short_description: "Set up, check, and maintain proof the code works"
+  default_prompt: "Use $verify to set up verification for this repository, or to check whether this change is safe."

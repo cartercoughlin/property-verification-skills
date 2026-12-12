@@ -1,0 +1,9 @@
+{
+  "name": "property-verification-skills",
+  "version": "0.2.0",
+  "description": "Skills that generate project-local verification for browser, terminal, API, mobile, library, and background-job code using property-based exploration, a safety gate, a mutation proof, and reproducible evidence, plus quality checks that end in something you can rerun.",
+  "author": { "name": "Carter Coughlin", "url": "https://github.com/cartercoughlin" },
+  "homepage": "https://github.com/cartercoughlin/property-verification-skills",
+  "repository": "https://github.com/cartercoughlin/property-verification-skills",
+  "keywords": ["property-based-testing", "verification", "bombadil", "hypothesis", "fast-check", "mutation-testing"]
+}

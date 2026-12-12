@@ -14,7 +14,7 @@ const skillRoot = path.join(
   "skills",
   "create-api-property-verification-skill",
 );
-const corePath = path.join(repositoryRoot, "skills", "shared", "verification-core.md");
+const corePath = path.join(repositoryRoot, "shared", "verification-core.md");
 
 const read = (relativePath) => readFile(path.join(skillRoot, relativePath), "utf8");
 

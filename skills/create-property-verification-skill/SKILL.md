@@ -7,6 +7,8 @@ description: Create a project-local browser or web UI verification skill that us
 
 Turn a browser application into something another agent can safely drive, falsify, and review. Generate `.agents/skills/verify-<app>/` for the target repository. The result complements deterministic unit, integration, and end-to-end tests; it does not claim formal proof.
 
+Read [shared/verification-core.md](shared/verification-core.md) for the rules every surface shares: safety gate, property record, falsification, constraint ledger, evidence, and honest handoff.
+
 ## Scope
 
 Support one browser surface in the first version. Do not broaden the generated skill to terminal, mobile, native desktop, API-only, production, or shared environments. If the primary surface is unsupported, report the missing adapter instead of inventing commands.
@@ -16,7 +18,7 @@ Read the relevant guidance before generating files:
 - Read [references/property-design.md](references/property-design.md) to choose properties and action preconditions.
 - Read [references/bombadil-browser.md](references/bombadil-browser.md) for the pinned Bombadil execution contract.
 - Read [references/generated-skill-contract.md](references/generated-skill-contract.md) for the required output and evidence contract.
-- Read [references/formal-escalation.md](references/formal-escalation.md) only when a concrete ordering question may require exhaustive exploration.
+- Read [shared/formal-escalation.md](shared/formal-escalation.md) only when a concrete ordering question may require exhaustive exploration.
 
 ## Interview the repository
 

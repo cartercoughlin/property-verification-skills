@@ -7,7 +7,7 @@ import test from "node:test";
 
 import { repositoryRoot } from "./helpers/skill-contract.mjs";
 
-const shared = path.join(repositoryRoot, "skills", "shared", "scripts");
+const shared = path.join(repositoryRoot, "shared", "scripts");
 const load = (name) => import(path.join(shared, name));
 const { checkDrift, markReviewed } = await load("drift-check.mjs");
 const { record, check, stack } = await load("verdict.mjs");
@@ -228,5 +228,5 @@ test("test-audit: uncommitted tests are audited via --with-working-tree, and a f
 test("the API skill vendors an identical copy of the shared coverage parser", () => {
   const sharedCopy = readFileSync(path.join(shared, "lib", "coverage.mjs"), "utf8");
   const vendored = readFileSync(path.join(repositoryRoot, "skills", "create-api-property-verification-skill", "scripts", "lib", "coverage.mjs"), "utf8");
-  assert.equal(vendored, sharedCopy, "edit skills/shared/scripts/lib/coverage.mjs and copy it to the API skill");
+  assert.equal(vendored, sharedCopy, "edit shared/scripts/lib/coverage.mjs and copy it to the API skill");
 });

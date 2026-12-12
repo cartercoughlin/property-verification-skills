@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Terminal Property Verification Skill"
+  short_description: "Generate safe Bombadil terminal UI verification"
+  default_prompt: "Use $create-terminal-property-verification-skill to generate a project-local verification skill for this terminal app."
